@@ -26,7 +26,7 @@ Requires CMake and a Visual Studio (MSVC) toolchain. MinGW/GCC will not work bec
 
 ```bash
 mkdir build && cd build
-cmake .. -G "Visual Studio 17 2022" -A x64   # or Win32 if needed
+cmake .. -G "Visual Studio 18 2026" -A x64   # or Win32 if needed
 cmake --build . --config Release
 ```
 
