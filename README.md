@@ -6,7 +6,7 @@ Proxy DLL that intercepts `XInputSetState` and forces:
 wLeftMotorSpeed = max(wLeftMotorSpeed, wRightMotorSpeed);
 ```
 
-This makes the left (heavy/low-frequency) motor always receive the stronger of the two motor values requested by the game. All other XInput functions are passed through unchanged.
+This makes the left (heavy/low-frequency) motor always receive the stronger of the two motor values requested by the game. All other XInput functions are passed through unchanged. This was developed for use with the Zelda64Recompiled port of Majora's Mask, but I'm too lazy to compile it into something to put onto Thunderstore atm. If anyone wants to do that, feel free. I imagine the other DLLs it generates could be used for any game where left motor rumble is unsupported.
 
 ## Supported DLL names
 
@@ -32,8 +32,14 @@ cmake --build . --config Release
 
 The three DLLs will appear in the build output directory.
 
+##Installation
+
+Drag and drop the Xinput1_4.DLL from "\build\Release" to the root of your Zelda64Recompiled folder. Delete to uninstall.
+
 ## Notes
 
 - The modification is applied in-place to the `XINPUT_VIBRATION` structure before it is forwarded to the real XInput DLL.
 - Right motor value is left unchanged.
 - No other vibration or input behaviour is altered.
+
+Credit to IceDude907 for his XinputControllerPatch: https://github.com/Icedude907/XInputWrapper
